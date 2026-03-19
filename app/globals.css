@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cinzel: "Cinzel", serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-jost: "Jost", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #050503;
+  color: #f2ede5;
+  font-family: var(--font-jost);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+.cinzel { font-family: var(--font-cinzel); }
+.cormorant { font-family: var(--font-cormorant); }
+
+/* ── Gold line motif ─────────────────────────────────────── */
+.gold-line-v {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, #b8965c, transparent);
+}
+.gold-line-h {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b8965c, transparent);
+}
+
+/* ── Horizontal scroll track ─────────────────────────────── */
+.h-scroll-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+.h-scroll-track::-webkit-scrollbar { display: none; }
+.h-scroll-track:active { cursor: grabbing; }
+.h-scroll-slide {
+  flex: none;
+  width: 100vw;
+  scroll-snap-align: start;
+}
+
+/* ── Nav link ─────────────────────────────────────────────── */
+.nav-item {
+  font-family: var(--font-cinzel);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(242,237,229,0.65);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: #b8965c;
+  transition: width 0.35s ease;
+}
+.nav-item:hover { color: #f2ede5; }
+.nav-item:hover::after { width: 100%; }
+
+/* ── Enquire CTA ─────────────────────────────────────────── */
+.btn-enquire {
+  font-family: var(--font-cinzel);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border: 1px solid #b8965c;
+  color: #b8965c;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.btn-enquire:hover {
+  background: #b8965c;
+  color: #050503;
+}
+
+/* ── Section label ───────────────────────────────────────── */
+.label {
+  font-family: var(--font-cinzel);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #b8965c;
+}
+
+/* ── Luxury divider ──────────────────────────────────────── */
+.divider-gold {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.divider-gold::before,
+.divider-gold::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(184,150,92,0.5));
+}
+.divider-gold::after {
+  background: linear-gradient(to left, transparent, rgba(184,150,92,0.5));
+}
+
+/* ── Gallery mosaic ─────────────────────────────────────── */
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 100px;
+  gap: 3px;
+}
+
+/* ── Service row hover ───────────────────────────────────── */
+.service-row {
+  border-bottom: 1px solid rgba(184,150,92,0.12);
+  transition: all 0.4s;
+  cursor: default;
+}
+.service-row:hover {
+  background: rgba(184,150,92,0.04);
+  padding-left: 12px;
+}
+
+/* ── Input gold underline ────────────────────────────────── */
+.input-luxury {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(184,150,92,0.25);
+  color: #f2ede5;
+  font-family: var(--font-jost);
+  font-weight: 200;
+  font-size: 14px;
+  padding: 12px 0;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.input-luxury::placeholder { color: rgba(122,118,112,0.6); }
+.input-luxury:focus { border-bottom-color: #b8965c; }
+
+/* ── Scrollbar (minimal) ─────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #050503; }
+::-webkit-scrollbar-thumb { background: rgba(184,150,92,0.3); }
+
+/* ── Section vertical padding ────────────────────────────── */
+.sec { padding: 120px 0; }
+@media (max-width: 768px) { .sec { padding: 72px 0; } }
+
+/* ── Parallax wrapper ────────────────────────────────────── */
+.parallax-img { will-change: transform; }
+
+/* ── Text gradient ───────────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #b8965c 0%, #f0e0c0 50%, #b8965c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Venue number ────────────────────────────────────────── */
+.venue-num {
+  font-family: var(--font-cinzel);
+  font-size: clamp(80px, 15vw, 200px);
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(184,150,92,0.06);
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  pointer-events: none;
+  user-select: none;
+}
